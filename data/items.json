@@ -1,0 +1,260 @@
+{
+  "rarities": {
+    "comun":     { "color": [180, 180, 180], "drop_weight": 60 },
+    "inusual":   { "color": [80,  180, 80],  "drop_weight": 25 },
+    "raro":      { "color": [80,  120, 220], "drop_weight": 10 },
+    "epico":     { "color": [160, 60,  220], "drop_weight": 4  },
+    "legendario":{ "color": [220, 160, 20],  "drop_weight": 1  }
+  },
+
+  "sets": {
+    "ronin": {
+      "name": "Set del Rōnin",
+      "pieces": ["katana_comun", "kasa_roto", "armadura_ronin", "sandalia_ronin", "amuleto_ronin"],
+      "bonus": { "attack": 20, "speed": 0.5, "hp": 30 }
+    },
+    "shogun": {
+      "name": "Set del Shōgun",
+      "pieces": ["katana_legendaria", "kasa_shogun", "armadura_shogun", "sandalia_shogun", "amuleto_shogun"],
+      "bonus": { "attack": 50, "speed": 1.0, "hp": 100 }
+    },
+    "jade": {
+      "name": "Set del Dragón de Jade",
+      "pieces": ["garra_jade", "corona_jade", "escama_dragon", "bota_jade", "collar_jade"],
+      "bonus": { "attack": 60, "speed": 0.8, "hp": 120 }
+    },
+    "shaolin": {
+      "name": "Set Shaolin",
+      "pieces": ["baston_monje", "sombrero_shaolin", "tunica_shaolin", "sandalia_shaolin", "cuentas_shaolin"],
+      "bonus": { "attack": 15, "speed": 1.5, "hp": 50 }
+    }
+  },
+
+  "items": [
+    {
+      "id": "katana_rota",
+      "name": "Katana Rota",
+      "slot": "arma",
+      "rarity": "comun",
+      "world": "japon",
+      "set": null,
+      "stats": { "attack": 5, "speed": 0 }
+    },
+    {
+      "id": "katana_comun",
+      "name": "Katana",
+      "slot": "arma",
+      "rarity": "inusual",
+      "world": "japon",
+      "set": "ronin",
+      "stats": { "attack": 12, "speed": 0.2 }
+    },
+    {
+      "id": "katana_legendaria",
+      "name": "Katana del Shōgun",
+      "slot": "arma",
+      "rarity": "legendario",
+      "world": "japon",
+      "set": "shogun",
+      "stats": { "attack": 40, "speed": 0.5 }
+    },
+    {
+      "id": "dao_comun",
+      "name": "Dao",
+      "slot": "arma",
+      "rarity": "inusual",
+      "world": "china",
+      "set": null,
+      "stats": { "attack": 11, "speed": 0.1 }
+    },
+    {
+      "id": "baston_monje",
+      "name": "Bastón Shaolin",
+      "slot": "arma",
+      "rarity": "raro",
+      "world": "china",
+      "set": "shaolin",
+      "stats": { "attack": 9, "speed": 0.8 }
+    },
+    {
+      "id": "garra_jade",
+      "name": "Garra de Jade",
+      "slot": "arma",
+      "rarity": "epico",
+      "world": "china",
+      "set": "jade",
+      "stats": { "attack": 30, "speed": 0.3 }
+    },
+    {
+      "id": "kasa_roto",
+      "name": "Kasa Roto",
+      "slot": "cabeza",
+      "rarity": "comun",
+      "world": "japon",
+      "set": "ronin",
+      "stats": { "hp": 10, "attack": 0 }
+    },
+    {
+      "id": "kasa_shogun",
+      "name": "Kasa del Shōgun",
+      "slot": "cabeza",
+      "rarity": "legendario",
+      "world": "japon",
+      "set": "shogun",
+      "stats": { "hp": 60, "attack": 5 }
+    },
+    {
+      "id": "casco_qin",
+      "name": "Casco Qin",
+      "slot": "cabeza",
+      "rarity": "inusual",
+      "world": "china",
+      "set": null,
+      "stats": { "hp": 20, "attack": 0 }
+    },
+    {
+      "id": "corona_jade",
+      "name": "Corona de Jade",
+      "slot": "cabeza",
+      "rarity": "epico",
+      "world": "china",
+      "set": "jade",
+      "stats": { "hp": 45, "attack": 8 }
+    },
+    {
+      "id": "armadura_ronin",
+      "name": "Armadura del Rōnin",
+      "slot": "armadura",
+      "rarity": "raro",
+      "world": "japon",
+      "set": "ronin",
+      "stats": { "hp": 35, "speed": -0.1 }
+    },
+    {
+      "id": "armadura_shogun",
+      "name": "Armadura del Shōgun",
+      "slot": "armadura",
+      "rarity": "legendario",
+      "world": "japon",
+      "set": "shogun",
+      "stats": { "hp": 90, "speed": -0.2 }
+    },
+    {
+      "id": "tunica_shaolin",
+      "name": "Túnica Shaolin",
+      "slot": "armadura",
+      "rarity": "raro",
+      "world": "china",
+      "set": "shaolin",
+      "stats": { "hp": 25, "speed": 0.3 }
+    },
+    {
+      "id": "escama_dragon",
+      "name": "Escama de Dragón",
+      "slot": "armadura",
+      "rarity": "epico",
+      "world": "china",
+      "set": "jade",
+      "stats": { "hp": 70, "speed": -0.1 }
+    },
+    {
+      "id": "sandalia_vieja",
+      "name": "Sandalia Vieja",
+      "slot": "calzado",
+      "rarity": "comun",
+      "world": "japon",
+      "set": null,
+      "stats": { "speed": 0.2, "hp": 0 }
+    },
+    {
+      "id": "sandalia_ronin",
+      "name": "Sandalia del Rōnin",
+      "slot": "calzado",
+      "rarity": "inusual",
+      "world": "japon",
+      "set": "ronin",
+      "stats": { "speed": 0.5, "hp": 5 }
+    },
+    {
+      "id": "sandalia_shogun",
+      "name": "Sandalia del Shōgun",
+      "slot": "calzado",
+      "rarity": "legendario",
+      "world": "japon",
+      "set": "shogun",
+      "stats": { "speed": 0.8, "hp": 20 }
+    },
+    {
+      "id": "bota_jade",
+      "name": "Bota de Jade",
+      "slot": "calzado",
+      "rarity": "epico",
+      "world": "china",
+      "set": "jade",
+      "stats": { "speed": 0.6, "hp": 15 }
+    },
+    {
+      "id": "sandalia_shaolin",
+      "name": "Sandalia Shaolin",
+      "slot": "calzado",
+      "rarity": "raro",
+      "world": "china",
+      "set": "shaolin",
+      "stats": { "speed": 0.9, "hp": 10 }
+    },
+    {
+      "id": "amuleto_agua",
+      "name": "Amuleto del Agua",
+      "slot": "accesorio",
+      "rarity": "inusual",
+      "world": "japon",
+      "set": null,
+      "stats": { "hp": 15, "attack": 2 }
+    },
+    {
+      "id": "amuleto_maldito",
+      "name": "Amuleto Maldito",
+      "slot": "accesorio",
+      "rarity": "raro",
+      "world": "china",
+      "set": null,
+      "stats": { "attack": 18, "hp": -10 }
+    },
+    {
+      "id": "amuleto_ronin",
+      "name": "Amuleto del Rōnin",
+      "slot": "accesorio",
+      "rarity": "raro",
+      "world": "japon",
+      "set": "ronin",
+      "stats": { "attack": 8, "hp": 10 }
+    },
+    {
+      "id": "amuleto_shogun",
+      "name": "Amuleto del Shōgun",
+      "slot": "accesorio",
+      "rarity": "legendario",
+      "world": "japon",
+      "set": "shogun",
+      "stats": { "attack": 20, "hp": 40 }
+    },
+    {
+      "id": "cuentas_shaolin",
+      "name": "Cuentas Shaolin",
+      "slot": "accesorio",
+      "rarity": "raro",
+      "world": "china",
+      "set": "shaolin",
+      "stats": { "attack": 5, "hp": 20 }
+    },
+    {
+      "id": "collar_jade",
+      "name": "Collar de Jade",
+      "slot": "accesorio",
+      "rarity": "epico",
+      "world": "china",
+      "set": "jade",
+      "stats": { "attack": 15, "hp": 30 }
+    }
+  ]
+}

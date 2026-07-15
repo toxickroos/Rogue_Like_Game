@@ -1,0 +1,113 @@
+{
+  "enemies": [
+    {
+      "id": "oni",
+      "name": "Oni",
+      "world": "japon",
+      "hp": 60,
+      "attack": 12,
+      "speed": 1.2,
+      "aggro_dist": 180,
+      "color": [180, 60, 60],
+      "drop_table": ["katana_rota", "sandalia_vieja"],
+      "drop_chance": 0.4,
+      "xp": 20
+    },
+    {
+      "id": "samurai_ronin",
+      "name": "Samurái Rōnin",
+      "world": "japon",
+      "hp": 90,
+      "attack": 18,
+      "speed": 0.9,
+      "aggro_dist": 220,
+      "color": [140, 80, 40],
+      "drop_table": ["katana_comun", "kasa_roto"],
+      "drop_chance": 0.55,
+      "xp": 35
+    },
+    {
+      "id": "kappa",
+      "name": "Kappa",
+      "world": "japon",
+      "hp": 40,
+      "attack": 8,
+      "speed": 1.8,
+      "aggro_dist": 150,
+      "color": [60, 130, 90],
+      "drop_table": ["sandalia_vieja", "amuleto_agua"],
+      "drop_chance": 0.3,
+      "xp": 15
+    },
+    {
+      "id": "soldado_qin",
+      "name": "Soldado Qin",
+      "world": "china",
+      "hp": 70,
+      "attack": 14,
+      "speed": 1.0,
+      "aggro_dist": 200,
+      "color": [160, 120, 40],
+      "drop_table": ["dao_comun", "casco_qin"],
+      "drop_chance": 0.45,
+      "xp": 25
+    },
+    {
+      "id": "monje_shaolin",
+      "name": "Monje Shaolin",
+      "world": "china",
+      "hp": 80,
+      "attack": 10,
+      "speed": 1.5,
+      "aggro_dist": 170,
+      "color": [200, 140, 60],
+      "drop_table": ["baston_monje", "tunica_shaolin"],
+      "drop_chance": 0.5,
+      "xp": 30
+    },
+    {
+      "id": "jiangshi",
+      "name": "Jiangshi",
+      "world": "china",
+      "hp": 50,
+      "attack": 20,
+      "speed": 0.7,
+      "aggro_dist": 130,
+      "color": [100, 60, 140],
+      "drop_table": ["amuleto_maldito", "tunica_shaolin"],
+      "drop_chance": 0.35,
+      "xp": 28
+    }
+  ],
+
+  "bosses": [
+    {
+      "id": "shogun_fantasma",
+      "name": "Shōgun Fantasma",
+      "world": "japon",
+      "hp": 400,
+      "attack": 30,
+      "speed": 1.1,
+      "aggro_dist": 999,
+      "color": [80, 80, 180],
+      "drop_table": ["katana_legendaria", "armadura_shogun", "kasa_shogun"],
+      "drop_chance": 1.0,
+      "xp": 200,
+      "phases": 2
+    },
+    {
+      "id": "dragon_jade",
+      "name": "Dragón de Jade",
+      "world": "china",
+      "hp": 500,
+      "attack": 35,
+      "speed": 0.8,
+      "aggro_dist": 999,
+      "color": [40, 160, 80],
+      "drop_table": ["garra_jade", "escama_dragon", "corona_jade"],
+      "drop_chance": 1.0,
+      "xp": 250,
+      "phases": 3
+    }
+  ]
+}

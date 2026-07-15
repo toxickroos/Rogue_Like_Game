@@ -5,6 +5,7 @@
 
 import random
 from entities.enemy import Enemy
+from entities.boss import Boss
 from entities.data_loader import DataLoader
 
 
@@ -14,6 +15,8 @@ class Spawner:
     El nivel escala ligeramente los stats para que los runs largos
     sigan siendo un reto sin cambiar el diseño base del JSON.
     """
+
+    BOSS_ROOM = 5
 
     def __init__(self):
         self._loader = DataLoader.get()
@@ -29,6 +32,11 @@ class Spawner:
         count       : cuántos enemigos generar
         positions   : lista de (x, y) donde colocarlos
         """
+        if room_level == self.BOSS_ROOM:
+            boss_pos = positions[0] if positions else (0, 0)
+            boss = self.spawn_boss(world, boss_pos, room_level)
+            return [boss] if boss else []
+
         pool = self._loader.enemies_by_world(world)
         if not pool:
             return []
@@ -51,6 +59,7 @@ class Spawner:
                 color    = data.color,
                 name     = data.name,
             )
+            e.aggro_dist = data.aggro_dist
             e.xp = int(data.xp * scale)
             enemies.append(e)
 
@@ -72,7 +81,7 @@ class Spawner:
         scale  = 1.0 + (room_level - 1) * 0.08   # jefes escalan más fuerte
         sx, sy = position
 
-        boss = Enemy(
+        boss = Boss(
             x        = sx,
             y        = sy,
             enemy_id = data.id,
@@ -81,6 +90,7 @@ class Spawner:
             speed    = data.speed,
             color    = data.color,
             name     = data.name,
+            total_phases = data.phases,
         )
         boss.xp = int(data.xp * scale)
         return boss

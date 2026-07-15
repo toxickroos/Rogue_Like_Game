@@ -165,7 +165,7 @@ class DataLoader:
     # Acceso a datos
     # ----------------------------------------------------------
     def get_enemy(self, enemy_id: str) -> EnemyData | None:
-        return self._enemies.get(enemy_id)
+        return self._enemies.get(enemy_id) or self._bosses.get(enemy_id)
 
     def get_boss(self, boss_id: str) -> EnemyData | None:
         return self._bosses.get(boss_id)

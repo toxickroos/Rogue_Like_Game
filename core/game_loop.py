@@ -37,7 +37,7 @@ class GameLoop:
             cy = self.room.room_rect.centery
             self.player = Player(cx, cy, meta=self.meta, class_id=self.class_id)
 
-            spawns  = self.room.spawn_positions(self.ENEMIES_PER_ROOM)
+            spawns  = self._enemy_spawn_positions()
             enemies = self.spawner.spawn_room(
                 world=self.world, room_level=self.room_number,
                 count=self.ENEMIES_PER_ROOM, positions=spawns)
@@ -93,10 +93,15 @@ class GameLoop:
                     self.room_number = 1
                     self._setup()
 
+    def _enemy_spawn_positions(self):
+        if self.room_number == self.spawner.BOSS_ROOM:
+            return [self.room.room_rect.center]
+        return self.room.spawn_positions(self.ENEMIES_PER_ROOM)
+
     def _next_room(self):
         try:
             self.room  = Room(world=self.world)
-            spawns     = self.room.spawn_positions(self.ENEMIES_PER_ROOM)
+            spawns     = self._enemy_spawn_positions()
             enemies    = self.spawner.spawn_room(
                 world=self.world, room_level=self.room_number,
                 count=self.ENEMIES_PER_ROOM, positions=spawns)

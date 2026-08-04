@@ -92,5 +92,8 @@ class Spawner:
             name     = data.name,
             total_phases = data.phases,
         )
+        # Los jefes también definen su radio de persecución en los datos.
+        # Sin esto usaban el valor por defecto de Enemy (200 px).
+        boss.aggro_dist = data.aggro_dist
         boss.xp = int(data.xp * scale)
         return boss

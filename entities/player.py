@@ -48,6 +48,7 @@ class Player(BaseEntity):
         self._attack_flash  = 0
         self._levelup_timer = 0
         self._moving        = False
+        self._last_effective_max_hp = self.effective_max_hp
 
         # Animador
         self.animator = Animator("player", class_id)
@@ -71,6 +72,7 @@ class Player(BaseEntity):
     # Update
     # ----------------------------------------------------------
     def update(self, dt: int, room_rect: pygame.Rect) -> None:
+        self._sync_effective_hp()
         self._moving = self._handle_movement(room_rect)
         self._tick_timers(dt)
         self.char_class.update(dt)
@@ -78,6 +80,14 @@ class Player(BaseEntity):
         ups = self.leveling.pop_level_ups()
         if ups:
             self._levelup_timer = 2000
+
+    def _sync_effective_hp(self) -> None:
+        """Aplica al HP actual los cambios de equipo que alteran el máximo."""
+        effective_max = self.effective_max_hp
+        if effective_max != self._last_effective_max_hp:
+            self.hp = max(0, min(effective_max,
+                                 self.hp + effective_max - self._last_effective_max_hp))
+            self._last_effective_max_hp = effective_max
 
     def _handle_movement(self, room_rect: pygame.Rect) -> bool:
         keys = pygame.key.get_pressed()
@@ -170,7 +180,7 @@ class Player(BaseEntity):
         bar_w, bar_h = 200, 14
         x, y = 20, sh - 62
         eff_max = self.effective_max_hp
-        ratio   = max(0, self.hp / eff_max)
+        ratio   = min(1.0, max(0, self.hp / eff_max))
         pygame.draw.rect(surface, COLOR_HP_BG,  (x, y, bar_w, bar_h), border_radius=4)
         pygame.draw.rect(surface, COLOR_HP_BAR, (x, y, int(bar_w * ratio), bar_h), border_radius=4)
         hp_lbl = font.render(f"HP  {self.hp} / {eff_max}", True, COLOR_TEXT)

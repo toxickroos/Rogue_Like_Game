@@ -106,7 +106,16 @@ class GameLoop:
                 world=self.world, room_level=self.room_number,
                 count=self.ENEMIES_PER_ROOM, positions=spawns)
             self._boss = next((e for e in enemies if isinstance(e, Boss)), None)
-            self.player.rect.center = self.room.room_rect.center
+            # El jefe aparece en el centro. El jugador entra por el borde
+            # inferior para evitar que ambos nazcan superpuestos y reciba un
+            # golpe inevitable en el primer frame.
+            if self.room_number == self.spawner.BOSS_ROOM:
+                self.player.rect.center = (
+                    self.room.room_rect.centerx,
+                    self.room.room_rect.bottom - self.player.rect.height // 2,
+                )
+            else:
+                self.player.rect.center = self.room.room_rect.center
             self.combat = CombatSystem(self.player, enemies, meta=self.meta)
             self.state  = "playing"
         except Exception as e:

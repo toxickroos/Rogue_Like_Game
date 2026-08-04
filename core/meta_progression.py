@@ -199,6 +199,10 @@ class MetaProgression:
 
     def reset(self) -> None:
         """Borra todo el progreso meta (para debug / nuevo juego)."""
-        self.__init__()
         if SAVE_PATH.exists():
             SAVE_PATH.unlink()
+        self.gold = 0
+        self.levels = {uid: 0 for uid in META_UPGRADES}
+        self.total_runs = 0
+        self.total_kills = 0
+        self.total_time = 0

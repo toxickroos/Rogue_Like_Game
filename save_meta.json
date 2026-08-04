@@ -1,14 +1,14 @@
 {
-  "gold": 58,
+  "gold": 0,
   "levels": {
     "hp_base": 3,
     "attack_base": 1,
     "speed_base": 1,
-    "drop_bonus": 0,
-    "xp_bonus": 0,
-    "bag_size": 0
+    "drop_bonus": 1,
+    "xp_bonus": 1,
+    "bag_size": 1
   },
-  "total_runs": 5,
-  "total_kills": 16,
-  "total_time": 153
+  "total_runs": 0,
+  "total_kills": 0,
+  "total_time": 0
 }
